@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>קורפו 2027 – טיול משפחתי</title>
 <style>
-  :root{--bg:#0F1923;--card:#1A2635;--text:#F0EDE8;--accent:#F4A261;--muted:#8FA3B8;--line:#2A3A4D;--warn:#E76F51;--ok:#2A9D8F;}
+  :root{--bg:#0F1923;--card:#1A2635;--text:#F0EDE8;--accent:#F4A261;--muted:#8FA3B8;--line:#2A3A4D;--warn:#E76F51;--ok:#2A9D8F;--nav-h:48px;--scroll-m:112px;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6;padding-bottom:60px;font-size:16px;}
   a{color:var(--accent);}
@@ -17,7 +17,7 @@
   .infobar .pill b{color:var(--text);}
   .infobar .pill.warn{border-color:var(--warn);color:var(--warn);}
   nav{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:99;}
-  nav button{flex:1;min-width:68px;background:none;border:none;color:var(--muted);padding:13px 6px;font-size:0.92em;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit;}
+  nav button,.tabbtn{flex:1;min-width:68px;background:none;border:none;color:var(--muted);padding:13px 6px;font-size:0.92em;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-family:inherit;}
   nav button.active{color:var(--accent);border-bottom:3px solid var(--accent);}
   main{padding:14px;max-width:720px;margin:0 auto;}
   .tab{display:none;}
@@ -25,7 +25,7 @@
   .daypills{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;}
   .daypills button{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:6px 12px;font-size:0.82em;white-space:nowrap;cursor:pointer;font-family:inherit;}
   .daypills button:active{border-color:var(--accent);}
-  .day-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden;scroll-margin-top:56px;}
+  .day-card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden;}
   .day-head{background:linear-gradient(90deg,rgba(244,162,97,0.15),transparent);padding:14px 16px;border-bottom:1px solid var(--line);}
   .day-head .num{color:var(--accent);font-size:0.8em;font-weight:bold;}
   .day-head h2{font-size:1.12em;margin-top:2px;}
@@ -36,7 +36,7 @@
   .activity .time{color:var(--accent);font-weight:bold;font-size:0.95em;display:inline-block;min-width:55px;}
   .activity .name{font-weight:bold;font-size:1.03em;}
   .activity .note{color:#C5D1DD;font-size:0.88em;margin-top:6px;}
-  .act-optional{background:rgba(244,162,97,0.15);color:var(--accent);font-size:0.72em;padding:2px 8px;border-radius:10px;margin-right:6px;white-space:nowrap;}
+  .act-optional{display:inline-block;border:1px solid var(--accent);border-radius:12px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--accent);background:rgba(244,162,97,0.15);margin-left:6px;}
   .hop{font-size:0.92em;color:var(--ok);padding:7px 16px;border-bottom:1px dashed var(--line);background:rgba(42,157,143,0.06);}
   .hop b{color:#7FD1C6;}
   .hop a{color:var(--ok);}
@@ -80,21 +80,30 @@
   .weather .links a{background:#141F2B;border:1px solid var(--line);border-radius:8px;padding:6px 10px;text-decoration:none;font-size:0.85em;}
   .nav-btn.waze{background:#33CCFF;}
   .nav-btn.gm{background:#7FD1C6;}
+  /* תקן טכני – ניווט ימים דביק, טלפונים */
+  html{scroll-behavior:smooth;}
+  #dayTabs{position:sticky;top:var(--nav-h);z-index:20;background:var(--bg);padding:10px 0;display:flex;overflow-x:auto;gap:8px;}
+  .day-panel{scroll-margin-top:var(--scroll-m);}
+  a[href^="tel:"]{white-space:nowrap;}
+  .tab-btn{flex:0 0 auto;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:6px 12px;font-size:0.82em;white-space:nowrap;text-decoration:none;}
+  .tab-btn.active{background:var(--accent);border-color:var(--accent);color:#0F1923;font-weight:bold;}
 </style>
 </head>
 <body>
 
 <header>
   <h1>🇬🇷 קורפו 2027 – טיול משפחתי</h1>
-  <div class="sub">בני, עידית, יערה (12) ואורן · רביעי 11.8.2027 – רביעי 18.8.2027 · 7 לילות · רכב שכור</div>
+  <div class="sub">3 משפחות · 14 נפשות: 6 מבוגרים ו-8 ילדים (13, 13, 12, 11, 10, 10, 6, 6) · רביעי 11.8.2027 – רביעי 18.8.2027 · 7 לילות · 3 רכבים שכורים</div>
 </header>
 
 <div class="infobar">
   <div class="pill warn">✈️ <b>TUS U8234</b> 11/8 · 08:50 ← 11:25 (CFU) · עוד לא הוזמן</div>
   <div class="pill warn">✈️ <b>TUS U8235</b> 18/8 · 12:25 ← 14:50 (TLV) · עוד לא הוזמן</div>
-  <div class="pill">🏨 <b>Apollo Corfu</b> ✅ הוזמן · מסונגי · Deluxe Junior Suite עם בריכה פרטית · הכל כלול · ביטול חינם עד 1/8</div>
-  <div class="pill warn">🚗 רכב: <b>עוד לא הוזמן</b> · מומלץ Corfu All Year, אוטומט + בוסטר</div>
-  <div class="pill">🚐 העברה מהשדה: חינם בהזמנה ישירה של 4+ לילות (לאשר מול המלון)</div>
+  <div class="pill warn">✈️ <b>14 מושבים באותה טיסה</b> · סה"כ לקבוצה ≈24,486 ₪ עם מזוודות (Kiwi 22.12.2026)</div>
+  <div class="pill">🏨 <b>Apollo Corfu</b> ✅ הוזמן לכל 3 המשפחות · מסונגי · הכל כלול · ביטול חינם עד 1/8 · <a href="tel:+302661075035" dir="ltr">+30 26610 75035</a></div>
+  <div class="pill">🛏️ משפחה 1 (2+2): <b>Deluxe Junior Suite Private Pool</b> · משפחות 2 ו-3 (2+3): <b>Grand Family Suite Private Pool</b></div>
+  <div class="pill warn">🚗 רכב: <b>עוד לא הוזמן</b> · 3 רכבים · למשפחות של 5: סטיישן / SUV / 7 מקומות · בוסטר לכל ילד מתחת ל-135 ס"מ</div>
+  <div class="pill">🚐 העברה מהשדה ל-14: חינם בהזמנה ישירה של 4+ לילות (לבקש מהמלון במייל רכבים ל-14 + מזוודות)</div>
   <div class="pill">🌡️ אוגוסט: 31°/18° · ים 25° · UV 8 · שקיעה ~20:35</div>
 </div>
 
@@ -109,44 +118,44 @@
 <main>
 
 <div class="tab active" id="trip">
-  <div class="daypills"><button type="button" data-day="day1">ד׳ 11/8</button><button type="button" data-day="day2">ה׳ 12/8</button><button type="button" data-day="day3">ו׳ 13/8</button><button type="button" data-day="day4">ש׳ 14/8</button><button type="button" data-day="day5">א׳ 15/8</button><button type="button" data-day="day6">ב׳ 16/8</button><button type="button" data-day="day7">ג׳ 17/8</button><button type="button" data-day="day8">ד׳ 18/8</button><button type="button" data-day="notes">📋 הערות</button></div>
+  <div id="dayTabs" class="daypills"><a class="tab-btn" href="#day1">ד׳ 11/8</a><a class="tab-btn" href="#day2">ה׳ 12/8</a><a class="tab-btn" href="#day3">ו׳ 13/8</a><a class="tab-btn" href="#day4">ש׳ 14/8</a><a class="tab-btn" href="#day5">א׳ 15/8</a><a class="tab-btn" href="#day6">ב׳ 16/8</a><a class="tab-btn" href="#day7">ג׳ 17/8</a><a class="tab-btn" href="#day8">ד׳ 18/8</a><a class="tab-btn" href="#notes">📋 הערות</a></div>
   <div class="warn-box"><b>מקרא:</b> <span class="act-optional">אופציה</span> = לבחירה. כמה אופציות באותה שעה הן חלופות.
-  <span class="est-tag">הערכה - לא מאומת</span> = לא נמצא מקור רשמי. הפסים הירוקים בין התחנות מציינים זמן נסיעה באוגוסט. השעות והמחירים של עונת 2026, נבדקו ב-14.12.2026.<br>
+  <span class="est-tag">הערכה - לא מאומת</span> = לא נמצא מקור רשמי. הפסים הירוקים בין התחנות מציינים זמן נסיעה באוגוסט. השעות והמחירים של עונת 2026, נבדקו ב-14.12.2026. נתוני הקבוצה (14 נפשות), מחירי הטיסות לקבוצה והמחירים לקבוצה נבדקו ב-22.12.2026.<br>
   <b>הקצב:</b> שלושה ימי יציאה (12, 14, 16) עם יום מלון ביניהם. <b>סדר הימים עוד מחכה לאישור שלך.</b></div>
 
-  <div class="day-card" id="day1">
+  <div class="day-card day-panel" id="day1">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 1</span><span class="dayname">יום רביעי · 11.8.2027</span></div>
       <h2>נחיתה, מלון ובריכה</h2>
       <div class="daysub">יום רגוע. מנחיתים, נכנסים למלון ונשארים בו. אם לוקחים את ההעברה של המלון, אין עדיין רכב היום.</div>
     </div>
     <div class="activity">
-      <span class="time">06:00</span>
+      <span class="time">05:50</span>
       <div class="name">נתב"ג, טרמינל 3: התייצבות</div>
-      <div class="note">הטיסה המומלצת היא <b>TUS U8234</b>, המראה 08:50. <b class="flag">הטיסה עוד לא הוזמנה.</b> בתיק היד: בגדי ים, כובעים, קרם הגנה ותרופות, כדי שאפשר יהיה לרדת לבריכה גם לפני שהחדר מוכן. באוגוסט נתב"ג עמוס, ולכן מגיעים כמעט שלוש שעות לפני.</div>
+      <div class="note">הטיסה המומלצת היא <b>TUS U8234</b>, המראה 08:50. <b class="flag">הטיסה עוד לא הוזמנה.</b> <b>14 נוסעים צריכים מושבים באותה טיסה:</b> ב-Kiwi אפשר עד 9 נוסעים בהזמנה, ולכן כל משפחה מזמינה בנפרד באותו יום, או שמבקשים הזמנת קבוצה ב-TUS <span class="est-tag">הערכה - לא מאומת</span>. בתיק היד: בגדי ים, כובעים, קרם הגנה ותרופות, כדי שאפשר יהיה לרדת לבריכה גם לפני שהחדר מוכן. באוגוסט נתב"ג עמוס, ולכן מגיעים 3 שעות לפני. <b>צ'ק-אין אונליין</b> לכל המשפחות ערב קודם.</div>
     </div>
     <div class="activity">
       <span class="time">11:25</span>
       <div class="name">נחיתה בשדה התעופה של קורפו (CFU)</div>
-      <div class="note">שעון יוון זהה לשעון ישראל, אין הפרש שעות. <b>אפשרות א' (מומלצת):</b> העברה חינם של המלון. ההעברה ניתנת רק למי שהזמין ישירות באתר המלון ל-4 לילות ומעלה, ולכן <b>צריך לאשר אותה מול המלון בכתב</b> ולשלוח את מספר הטיסה. <b>אפשרות ב':</b> לאסוף את הרכב כבר בשדה (ראו "הערות חשובות").</div>
+      <div class="note">שעון יוון זהה לשעון ישראל, אין הפרש שעות. <b>אפשרות א' (מומלצת):</b> העברה חינם של המלון. ההעברה ניתנת רק למי שהזמין ישירות באתר המלון ל-4 לילות ומעלה. כל 3 המשפחות הזמינו כך, ל-7 לילות. <b>לשלוח מייל למלון</b> (reservations@apollocorfu.com): לבקש כלי רכב ל-14 נוסעים עם מזוודות, ולשלוח את מספר הטיסה. <b>אפשרות ב':</b> לאסוף את 3 הרכבים כבר בשדה (ראו "הערות חשובות").</div>
       <a class="nav-btn waze" href="https://waze.com/ul?ll=39.6019,19.9117&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Corfu%20International%20Airport%20Ioannis%20Kapodistrias" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="hop">🚗 <b>שדה התעופה ← Apollo Corfu</b>: 28–35 דק' באוגוסט <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Corfu%20Airport&amp;destination=Apollo%20Corfu%20Messonghi&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
     <div class="activity">
       <span class="time">~13:00</span>
       <div class="name">Apollo Corfu: הגעה</div>
-      <div class="note">הצ'ק-אין רשמית מ-15:00 והצ'ק-אאוט עד 11:00. כדאי לבקש מראש צ'ק-אין מוקדם (Deluxe Junior Suite עם בריכה פרטית, הכל כלול). <b>בקבלה, כבר היום, להזמין את כל ערבי המסעדות האלה-קארט</b> (Coryfo, Asador, La Cantina ותוכנית Dine Around): צריך להזמין לפחות יום מראש. לשאול על שעות מועדון הילדים Kidventures (גיל 4–12).</div>
+      <div class="note">הצ'ק-אין רשמית מ-15:00 והצ'ק-אאוט עד 11:00. כדאי לבקש מראש צ'ק-אין מוקדם לשלושת החדרים (הכל כלול). <b>בקבלה, כבר היום, להזמין את כל ערבי המסעדות האלה-קארט לשולחן של 14</b> (Coryfo, Asador, La Cantina ותוכנית Dine Around): צריך להזמין לפחות יום מראש. לשאול על שעות מועדון הילדים Kidventures (גיל 4–12).</div>
       <a class="nav-btn waze" href="https://waze.com/ul?ll=39.4769,19.9319&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Apollo%20Corfu%20Messonghi" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity">
       <span class="time">13:15</span>
       <div class="name">צהריים במלון: Soleni</div>
-      <div class="note">מזנון הכל כלול, צהריים 13:00–15:00. אחרי ביקורת דרכונים, מזוודות והסעה, ההגעה למלון בערך ב-13:00 <span class="est-tag">הערכה - לא מאומת</span>. אוכל פשוט שמתאים גם ליערה.</div>
+      <div class="note">מזנון הכל כלול, צהריים 13:00–15:00. אחרי ביקורת דרכונים, מזוודות והסעה, ההגעה למלון בערך ב-13:00 <span class="est-tag">הערכה - לא מאומת</span>. אוכל פשוט שמתאים גם לבררנים.</div>
     </div>
     <div class="activity">
       <span class="time">15:00</span>
-      <div class="name">בריכה פרטית וחדר</div>
-      <div class="note">מנוחה אחרי ההשכמה המוקדמת. פארק המים של המלון פתוח 10:00–15:00 ו-16:00–18:00, יש בו רק מגלשות ג'וניור.</div>
+      <div class="name">בריכה פרטית וחדרים</div>
+      <div class="note">משפחה 1: Deluxe Junior Suite Private Pool. משפחות 2 ו-3: Grand Family Suite Private Pool (סוויטה משפחתית גדולה עם בריכה פרטית). מנוחה אחרי ההשכמה המוקדמת. פארק המים של המלון פתוח 10:00–15:00 ו-16:00–18:00, יש בו רק מגלשות ג'וניור.</div>
     </div>
     <div class="activity">
       <span class="time">16:00</span>
@@ -165,28 +174,28 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day2">
+  <div class="day-card day-panel" id="day2">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 2</span><span class="dayname">יום חמישי · 12.8.2027</span></div>
       <h2>יום Aqualand</h2>
-      <div class="daysub">יום יציאה ראשון. האקסטרים של הטיול. מגיעים לפני הפתיחה, יוצאים אחרי הצהריים. ממטר קצר לא מבטל. רק בגשם של יום שלם עוברים ל-13.8, ואז 15.8 נשאר יום מנוחה מלא.</div>
+      <div class="daysub">יום יציאה ראשון. האקסטרים של הטיול. מגיעים לפני הפתיחה, יוצאים אחרי הצהריים. ממטר קצר לא מבטל. בגשם של יום שלם: מעבר ל-13.8 יוצר שני ימי יציאה צמודים (13 ו-14), ולכן זו חריגה שהמשפחות מחליטות עליה. בלי החריגה, Aqualand עובר ל-17.8 בשעות היום.</div>
     </div>
     <div class="activity">
       <span class="time">08:30</span>
-      <div class="name">מסירת הרכב במלון (אפשרות א')</div>
-      <div class="note">השכרה מ-Corfu All Year (מריה): רכב SUV קומפקטי אוטומטי, ביטוח פרימיום בלי השתתפות עצמית, תשלום בהגעה. <b>כיסא בוסטר לאורן</b> (בחוק היווני ילד מתחת לגיל 12 ולגובה 135 ס"מ יושב על בוסטר), ליערה רק אם היא נמוכה מ-135 ס"מ. <b class="flag">הרכב עוד לא הוזמן.</b> לבקש ממריה בכתב אישור שהמסירה במסונגי בלי תוספת.</div>
+      <div class="name">מסירת 3 הרכבים במלון (אפשרות א')</div>
+      <div class="note">השכרה מ-Corfu All Year: 3 רכבים, אחד לכל משפחה. ביטוח פרימיום בלי השתתפות עצמית, תשלום בהגעה. <b>למשפחות של 5:</b> סטיישן, SUV או 7 מקומות, כי שלושה ילדים, בוסטרים ומזוודות לא נכנסים לרכב קטן. <b>למשפחה 1:</b> SUV קומפקטי אוטומטי. <b>בוסטר לכל ילד מתחת ל-135 ס"מ</b> (בחוק היווני ילד מתחת לגיל 12 ולגובה 135 ס"מ יושב על בוסטר), כולל שני ילדי ה-6. הבן (10) ובני ה-10–11 לפי הגובה, הבת (12) רק אם היא נמוכה מ-135 ס"מ. <b class="flag">הרכבים עוד לא הוזמנו.</b> לבקש מהחברה בכתב אישור שהמסירה במסונגי בלי תוספת.</div>
     </div>
     <div class="hop">🚗 <b>Apollo Corfu ← Aqualand</b>: 30–35 דק', יוצאים 09:10 <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Apollo%20Corfu%20Messonghi&amp;destination=Aqualand%20Corfu%20Agios%20Ioannis&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
     <div class="activity">
       <span class="time">09:45</span>
       <div class="name">Aqualand Corfu: הגעה</div>
-      <div class="note">הפארק פתוח 10:00–18:00 והמגלשות 10:30–17:30 (עונת 2026). חניה חינם (600+ מקומות). <b>כרטיס יום אונליין:</b> מבוגר (12–65) 39€, ילד (4–11.5) 30€. <b>יערה בת 12 משלמת מחיר מבוגר</b>, ולכן 3×39€ + 30€ = <b>147€</b> אונליין, לעומת 170€ בקופה (מחירי 2026). לוקר משפחתי 7€. <b>אסור להכניס אוכל מבחוץ</b>, אוכלים בפארק. לבדוק את מחירי 2027 לפני הקנייה.</div>
+      <div class="note">הפארק פתוח 10:00–18:00 והמגלשות 10:30–17:30 (עונת 2026). חניה חינם (600+ מקומות). <b>כרטיס יום אונליין:</b> מבוגר (12–65) 39€, ילד (4–11.5) 30€ (aqualandcorfu.com, 2026). <b>מגיל 12 משלמים מחיר מבוגר.</b> לקבוצה: 9 כרטיסי מבוגר (6 מבוגרים ושלושת הילדים בגילאי 12–13) × 39€ = 351€, ועוד 5 כרטיסי ילד (11, 10, 10, 6, 6) × 30€ = 150€ → <b>≈501€</b> אונליין, לעומת 580€ בקופה (מחירי 2026). אם בן ה-11 יעבור את גיל 11.5 – מחיר מבוגר. הנחת קבוצה (8+) 10% – לשאול אם מצטברת עם האונליין. לוקר משפחתי 7€, כלומר 21€ ל-3 משפחות. <b>אסור להכניס אוכל מבחוץ</b>, אוכלים בפארק. לבדוק את מחירי 2027 לפני הקנייה.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?ll=39.6167,19.8375&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Aqualand%20Corfu" target="_blank" rel="noopener">📍 מפה</a> <a class="nav-btn" href="https://aqualandcorfu.com/tickets-passes/" target="_blank" rel="noopener">🎟️ כרטיסים</a>
     </div>
     <div class="activity">
       <span class="time">10:30</span>
       <div class="name">מגלשות אקסטרים</div>
-      <div class="note"><b>Free Fall</b> (נפילה חופשית מ-24 מ'): גיל 12+ וגובה 140 ס"מ. <b>אורן לא יכול</b>, ויערה כן אם היא מעל 140 ס"מ. <b>Catapult ו-Tornado</b>: גיל 8+ וגובה 130 ס"מ. <b>Black Hole, Hydrotube, Kamikazes, Crazy River, Deep Blue Kayak</b>: גיל 8+. טבלת הגבהים המלאה לא נקראה, אז ייתכן שגם למגלשות האלה יש גובה מינימום <span class="est-tag">הערכה - לא מאומת</span>. <b>למדוד את אורן לפני הטיסה.</b></div>
+      <div class="note"><b>Free Fall</b> (נפילה חופשית מ-24 מ'): גיל 12+ וגובה 140 ס"מ. <b>הבן (10) וילדי ה-10–11 לא יכולים</b>, הבת (12) ושני ילדי ה-13 כן, אם הם מעל 140 ס"מ. <b>Catapult ו-Tornado</b>: גיל 8+ וגובה 130 ס"מ. <b>Black Hole, Hydrotube, Kamikazes, Crazy River, Deep Blue Kayak</b>: גיל 8+. טבלת הגבהים המלאה לא נקראה, אז ייתכן שגם למגלשות האלה יש גובה מינימום <span class="est-tag">הערכה - לא מאומת</span>. <b>למדוד את כל הילדים לפני הטיסה.</b><br><b>ילדי ה-6:</b> רק אזורי הילדים: Fantasy Island (גיל 2–8), Young Rebels (4–11.5), Pirate Area ו-Baby Pool. <b>לפצל:</b> 2 מבוגרים עם הקטנים, 4 מבוגרים עם 6 הגדולים, ולהתחלף. לקבוע נקודת מפגש ושעת צהריים.</div>
     </div>
     <div class="activity">
       <span class="time">13:00</span>
@@ -202,11 +211,11 @@
     <div class="activity">
       <span class="time">19:00</span>
       <div class="name">ערב במלון: מסעדה א-לה-קארט</div>
-      <div class="note">לפי מה שהוזמן בקבלה ביום הגעה (Coryfo, Asador או La Cantina), 19:00–22:00.</div>
+      <div class="note">לפי מה שהוזמן בקבלה ביום הגעה (Coryfo, Asador או La Cantina), 19:00–22:00. שולחן ל-14.</div>
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day3">
+  <div class="day-card day-panel" id="day3">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 3</span><span class="dayname">יום שישי · 13.8.2027</span></div>
       <h2>יום מלון</h2>
@@ -215,7 +224,7 @@
     <div class="activity">
       <span class="time">10:00</span>
       <div class="name">יום מלון: בריכה פרטית, פארק המים וחוף</div>
-      <div class="note">בלי נסיעות. אורן יכול להצטרף ל-Kidventures (4–12), ויערה תלויה בהחלטת המועדון (בת 12 בדיוק) <span class="est-tag">הערכה - לא מאומת</span>.</div>
+      <div class="note">בלי נסיעות. ילדי ה-6, הבן (10) ובני ה-10–11 יכולים להצטרף ל-Kidventures (4–12). הבת (12) תלויה בהחלטת המועדון (בת 12 בדיוק), ובני ה-13 מעל הגיל <span class="est-tag">הערכה - לא מאומת</span>.</div>
     </div>
     <div class="activity">
       <span class="time">13:00</span>
@@ -232,21 +241,21 @@
     <div class="activity">
       <span class="time">19:30</span>
       <div class="name"><span class="act-optional">אופציה</span> ערב בטברנה מקומית</div>
-      <div class="note"><b>Family Taverna (Minori)</b> במסונגי, 4.9 (418 ביקורות): בישול ביתי, ועוזרים לילדים למצוא מה לאכול. או <b>The Village Taverna</b> בכפר הישן של מורייטיקה, 4.9 (1,435). לבקש "בלי חריף". אם לא יוצאים, אוכלים במלון.</div>
+      <div class="note"><b>Family Taverna (Minori)</b> במסונגי, 4.9 (418 ביקורות): בישול ביתי, ועוזרים לילדים למצוא מה לאכול. או <b>The Village Taverna</b> בכפר הישן של מורייטיקה, 4.9 (1,435). לבקש "בלי חריף". <b>שולחן ל-14 – להזמין מראש.</b> אם לא יוצאים, אוכלים במלון.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Family%20Taverna%20Minori%20Messonghi&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Family%20Taverna%20Minori%20Messonghi" target="_blank" rel="noopener">📍 מפה</a>
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day4">
+  <div class="day-card day-panel" id="day4">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 4</span><span class="dayname">יום שבת · 14.8.2027</span></div>
       <h2>שייט לפקסוס ואנטיפקסוס</h2>
-      <div class="daysub">יום יציאה שני. יום שלם בים. <b>יום הגיבוי לשייט הוא שלישי 17.8</b> (שתי החברות מפליגות בו), ואז ערב הפרידה בעיר עובר לשישי 13.8. לא מזיזים ל-15.8, כי אז יוצאים יומיים ברצף.</div>
+      <div class="daysub">יום יציאה שני. יום שלם בים. <b>אם 14.8 סוער: מבטלים</b> (ביטול חינם עד 24 שעות, וב-Corfu Cruises מחזירים כסף במזג אוויר רע) <b>ונשארים במלון.</b> הזזה ליום אחר יוצרת שני ימי יציאה צמודים: ל-15.8 (צמוד ל-16.8) או ל-17.8 (צמוד ליום הצפון ב-16.8). זו החלטה של המשפחות. <span class="act-optional">אופציה</span> <b>חריגה:</b> שייט ב-17.8, וערב הפרידה בעיר עובר לשישי 13.8.</div>
     </div>
     <div class="activity">
       <span class="time">08:00</span>
       <div class="name">יוצאים לנמל לפקימי</div>
-      <div class="note"><b>להזמין את השייט מראש</b> (שלוש אפשרויות למטה). לקחת: בגדי ים, מגבות, כובעים, קרם הגנה, כדורים נגד בחילה, חטיפים ומים. ‏UV 8.</div>
+      <div class="note"><b>להזמין את השייט מראש ל-14</b> (שלוש אפשרויות למטה). עם ילדי ה-6 – <b>רק ספינה גדולה ומשותפת</b>. סירה מהירה (speedboat) לא מתאימה לילדי ה-6, למי שלא שוחה ולרגישים לים. לקחת: בגדי ים, מגבות, כובעים, קרם הגנה, כדורים נגד בחילה, חטיפים ומים. ‏UV 8.</div>
     </div>
     <div class="hop">🚗 <b>Apollo Corfu ← נמל לפקימי</b>: 25–30 דק' <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Apollo%20Corfu%20Messonghi&amp;destination=Lefkimmi%20Port%20Corfu&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
     <div class="activity alt">
@@ -262,7 +271,7 @@
     <div class="activity">
       <span class="time">09:45</span>
       <div class="name">שייט לפקסוס ואנטיפקסוס: Corfu Cruises (מומלץ)</div>
-      <div class="note">יוצא מלפקימי <b>כל יום</b> 09:45, ולכן אפשר להזיז אותו ליום הגיבוי. מבוגר מ-55€, ילד מ-25€. 8 שעות: המערות הכחולות, Voutoumi וגאיוס. אפודות וכדורים נגד בחילה כלולים, אוכל בתשלום. ביטול חינם עד 24 שעות, <b>ובמזג אוויר רע מחזירים כסף</b>. סירה ל-220 נוסעים.</div>
+      <div class="note">יוצא מלפקימי <b>כל יום</b> 09:45 (ההזזה היא חריגה – ראו למעלה). מבוגר מ-55€, ילד מ-25€. לקבוצה: לבדוק מאיזה גיל מחיר מבוגר (אצל מפעילים אחרים: 13+, ולכן כנראה 8 כרטיסי מבוגר ו-6 כרטיסי ילד) <span class="est-tag">הערכה - לא מאומת</span>. 8 שעות: המערות הכחולות, Voutoumi וגאיוס. אפודות וכדורים נגד בחילה כלולים, אוכל בתשלום. ביטול חינם עד 24 שעות, <b>ובמזג אוויר רע מחזירים כסף</b>. סירה ל-220 נוסעים.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Lefkimmi%20Port&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Lefkimmi%20Port%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity">
@@ -278,7 +287,7 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day5">
+  <div class="day-card day-panel" id="day5">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 5</span><span class="dayname">יום ראשון · 15.8.2027</span></div>
       <h2>חג: יום מלון או בוקר בחוף איסוס</h2>
@@ -299,7 +308,7 @@
     <div class="activity alt">
       <span class="time">12:30</span>
       <div class="name"><span class="act-optional">אופציה</span> צהריים ליד איסוס</div>
-      <div class="note"><b>Pizzeria Alex</b> בארגירדס, 4.5 (401): פיצה, בטוח ליערה. <b>Boschetto</b>, 4.7 (388). לבדוק שפתוחים בחג <span class="est-tag">הערכה - לא מאומת</span>.</div>
+      <div class="note"><b>Pizzeria Alex</b> בארגירדס, 4.5 (401): פיצה, בטוח לבררנים. <b>Boschetto</b>, 4.7 (388). שולחן ל-14 – להזמין מראש. לבדוק שפתוחים בחג <span class="est-tag">הערכה - לא מאומת</span>.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Pizzeria%20Alex%20Argirades&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria%20Alex%20Argirades%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="hop">🚗 <b>איסוס ← Apollo Corfu</b>: 20–25 דק' <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Argirades%20Corfu&amp;destination=Apollo%20Corfu%20Messonghi&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
@@ -310,11 +319,11 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day6">
+  <div class="day-card day-panel" id="day6">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 6</span><span class="dayname">יום שני · 16.8.2027</span></div>
       <h2>יום הצפון: סירה בפלאיוקסטריצה ואנגלוקסטרו</h2>
-      <div class="daysub">יום יציאה שלישי ואחרון. יום ארוך עם כשעתיים נהיגה. ברוח חזקה מחליפים את הסירה במנזר ובחוף מוגן. בצהריים, בשעות החמות, נחים או נכנסים לאקווריום הממוזג.</div>
+      <div class="daysub">יום יציאה שלישי ואחרון. יום ארוך עם כשעתיים נהיגה, וזה הרבה ל-14 איש עם 3 רכבים: אם הבוקר מתעכב, מוותרים על האקווריום. ברוח חזקה מחליפים את הסירה במנזר ובחוף מוגן. בצהריים, בשעות החמות, נחים או נכנסים לאקווריום הממוזג.</div>
     </div>
     <div class="activity">
       <span class="time">07:30</span>
@@ -325,8 +334,14 @@
     <div class="activity">
       <span class="time">09:00</span>
       <div class="name">סירה בלי רישיון במפרצי פלאיוקסטריצה</div>
-      <div class="note">בני נוהג (צריך להיות 18+). <b>להזמין מראש:</b> Michalas Boat Rentals (20–25 כ"ס, עד 5 אנשים, מחירים לא פורסמו) או ב-Click&Boat. מחירי אוגוסט ב-Click&Boat: Marinco 4.50 ‏$156 לחצי יום, Next 4.80 ‏$205 לחצי יום, <b>דלק לא כלול</b>, ביטול חינם עד 24 שעות. מערות, מפרצים ו-Paradise Beach, שמגיעים אליו רק בסירה. 09:00–13:00.</div>
+      <div class="note">ל-14 צריך <b>בערך 3 סירות</b> (5–8 מקומות בסירה, למשל Nikitas 500 ל-8). בכל סירה הנהג צריך להיות 18+, ויש 6 מבוגרים. <b>ילדי ה-6 לא עולים לסירה בלי רישיון</b>: הם ומבוגר עולים לסירה גדולה עם מדריך או לסירה עם תחתית שקופה (ראו האופציה למטה). <b>להזמין מראש:</b> Michalas Boat Rentals (20–25 כ"ס, עד 5 אנשים, מחירים לא פורסמו) או ב-Click&Boat. מחירי אוגוסט ב-Click&Boat: Marinco 4.50 ‏$156 לחצי יום, Next 4.80 ‏$205 לחצי יום, <b>דלק לא כלול</b>, ביטול חינם עד 24 שעות. מערות, מפרצים ו-Paradise Beach, שמגיעים אליו רק בסירה. 09:00–13:00.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Paleokastritsa%20Beach%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Paleokastritsa%20Beach%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
+    </div>
+    <div class="activity alt">
+      <span class="time">09:00</span>
+      <div class="name"><span class="act-optional">אופציה</span> לילדי ה-6 ומבוגר: סירה גדולה עם מדריך או שייט תת-ימי</div>
+      <div class="note"><b>Paleo Sea Travel</b> – סיור מודרך "Blue Caves and Paradise" מנמל Alipa, שעה, יציאה ב-10:00, ~£34.60 לאדם, מינימום 4 משתתפים (Expedia). <b>Captain Nemo</b> – שייט בתא תת-ימי עם 22 חלונות, שעה, ~$18 למבוגר, 9.8/10, להגיע 30 דק' לפני (Expedia). בזמן הזה הגדולים בסירות. נפגשים בנמל.</div>
+      <a class="nav-btn waze" href="https://waze.com/ul?q=Alipa%20Port%20Paleokastritsa&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Alipa%20Port%20Paleokastritsa" target="_blank" rel="noopener">📍 מפה</a> <a class="nav-btn" href="https://www.expedia.co.uk/things-to-do/corfu-paleokastritsa-mini-cruise-blue-caves-and-paradise.a51800031.activity-details" target="_blank" rel="noopener">🎟️ Paleo Sea Travel</a> <a class="nav-btn" href="https://www.expedia.com/things-to-do/corfu-underwater-cruise-in-paleokastritsa.a48851265.activity-details" target="_blank" rel="noopener">🎟️ Captain Nemo</a>
     </div>
     <div class="activity alt">
       <span class="time">09:00</span>
@@ -337,20 +352,20 @@
     <div class="activity">
       <span class="time">13:15</span>
       <div class="name">צהריים בפלאיוקסטריצה</div>
-      <div class="note"><b>Dolphin</b>, 4.3 (1,283): משפחתית, דגים, מוסקה, גירוס ופסטה. <b>Spiros</b>, 4.4 (2,297): גריל. <b>Gran Aladino</b>, 4.4 (837).</div>
+      <div class="note"><b>שולחן ל-14 – להזמין מראש.</b> <b>Dolphin</b>, 4.3 (1,283): משפחתית, דגים, מוסקה, גירוס ופסטה. <b>Spiros</b>, 4.4 (2,297): גריל. <b>Gran Aladino</b>, 4.4 (837).</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Dolphin%20Restaurant%20Paleokastritsa&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Dolphin%20Restaurant%20Paleokastritsa" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity alt">
       <span class="time">14:30</span>
-      <div class="name"><span class="act-optional">אופציה</span> אקווריום קורפו</div>
-      <div class="note">בתוך בניין ממוזג ליד חוף Agios Petros. פתוח 10:00–17:30. המחיר לא פורסם <span class="est-tag">הערכה - לא מאומת</span>.</div>
+      <div class="name"><span class="act-optional">אופציה</span> אקווריום קורפו – לדלג אם מאחרים</div>
+      <div class="note">רק אם הבוקר עבר בזמן. אחרת נחים ועולים ישר לאנגלוקסטרו. בתוך בניין ממוזג ליד חוף Agios Petros. פתוח 10:00–17:30, כולל סיור של כ-30 דק' וזוחלים, מתאים לילדי ה-6. בערך 10€ למבוגר אונליין (ebookers) <span class="est-tag">הערכה - לא מאומת</span>.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Corfu%20Aquarium%20Paleokastritsa&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Corfu%20Aquarium%20Paleokastritsa" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="hop">🚗 <b>פלאיוקסטריצה ← אנגלוקסטרו</b>: 15–20 דק' ועוד 15–20 דק' הליכה בעלייה <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Paleokastritsa%20Corfu&amp;destination=Angelokastro%20Corfu&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
     <div class="activity">
       <span class="time">16:30</span>
       <div class="name">מבצר אנגלוקסטרו (Angelokastro)</div>
-      <div class="note">מבצר ביזנטי על צוק, עם נוף על כל החוף. קיץ 10:00–18:00, <b>כניסה אחרונה 17:40</b>. סגור בשלישי (16.8 הוא יום שני). מבוגר 10€, <b>ילדים מחוץ לאיחוד עד גיל 18 בחינם</b> עם דרכון. מגיעים אחרי שהחום נשבר קצת. מים וכובעים.</div>
+      <div class="note">מבצר ביזנטי על צוק, עם נוף על כל החוף. קיץ 10:00–18:00, <b>כניסה אחרונה 17:40</b>. סגור בשלישי (16.8 הוא יום שני). מבוגר 10€, <b>ילדים מחוץ לאיחוד עד גיל 18 בחינם</b> עם דרכון, כלומר <b>60€ לקבוצה</b> (6 מבוגרים). מגיעים אחרי שהחום נשבר קצת. מים וכובעים. ילדי ה-6 יד ביד עם מבוגר: האתר על צוק. <b class="flag">גל חום:</b> משרד התרבות סוגר לפעמים אתרים פתוחים בין 12:00 ל-17:00 (לפעמים עד 17:30). לבדוק ב-hh.gr באותו בוקר. ביום כזה מגיעים ב-17:00 בדיוק (הכניסה האחרונה ב-17:40), או מוותרים.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Angelokastro%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Angelokastro%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity">
@@ -372,7 +387,7 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day7">
+  <div class="day-card day-panel" id="day7">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 7</span><span class="dayname">יום שלישי · 17.8.2027</span></div>
       <h2>בוקר במלון, ערב פרידה בעיר העתיקה</h2>
@@ -392,25 +407,25 @@
     <div class="activity">
       <span class="time">17:55</span>
       <div class="name">חניה ליד הספיאנדה</div>
-      <div class="note">חניה עירונית Kato Platia–Spianada (רח' Agoniston Politechniou, ליד הארמון), 3€. לא ברור אם לשעה או לכל השהייה, ולעיתים מלאה.</div>
+      <div class="note">חניה עירונית Kato Platia–Spianada (רח' Agoniston Politechniou, ליד הארמון), 3€. לא ברור אם לשעה או לכל השהייה, ולעיתים מלאה. <b>עם 3 רכבים:</b> סיכוי טוב יותר בחניון הנמל הישן (5€ ליום) או בהיקף המבצר החדש (5–7€, מאות מקומות). מגיעים לפני 18:00 (atcorfu.com, 15.12.2026).</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Spianada%20Square%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Spianada%20Square%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity">
       <span class="time">18:00</span>
       <div class="name">המבצר הישן (Old Fortress), חצי שעה</div>
-      <div class="note">פתוח כל יום 08:00–20:00. מבוגר 10€, <b>ילדים מחוץ לאיחוד עד 18 בחינם</b>. עלייה לתצפית על העיר והים.</div>
+      <div class="note">פתוח כל יום 08:00–20:00. מבוגר 10€, <b>ילדים מחוץ לאיחוד עד 18 בחינם</b>, כלומר 60€ לקבוצה. עלייה לתצפית על העיר והים.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Old%20Fortress%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Old%20Fortress%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity">
       <span class="time">18:30</span>
       <div class="name">ארוחת פרידה: Corfu Sailing Club Restaurant</div>
-      <div class="note">בתוך המבצר (Mandraki), מבט על הנמל. 4.6 (1,057). פתוח 10:30–24:00. <b>להזמין שולחן ל-18:30</b> ולצאת עד 19:50.</div>
+      <div class="note">בתוך המבצר (Mandraki), מבט על הנמל. 4.6 (1,057). פתוח 10:30–24:00. <b>להזמין שולחן ל-14 לשעה 18:30</b> ולצאת עד 19:50.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Corfu%20Sailing%20Club%20Restaurant&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Corfu%20Sailing%20Club%20Restaurant%20Mandraki" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="activity alt">
       <span class="time">18:30</span>
       <div class="name"><span class="act-optional">אופציה</span> חלופה: Diporto</div>
-      <div class="note">טברנה מסורתית ברח' Paleologou, 4.6 (2,388). ב'–ו' 12:00–23:00, פתוחה ביום שלישי. כדאי להזמין.</div>
+      <div class="note">טברנה מסורתית ברח' Paleologou, 4.6 (2,388). ב'–ו' 12:00–23:00, פתוחה ביום שלישי. שולחן ל-14 – להזמין מראש.</div>
       <a class="nav-btn waze" href="https://waze.com/ul?q=Diporto%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Diporto%20Corfu%20Paleologou" target="_blank" rel="noopener">📍 מפה</a>
     </div>
     <div class="hop">🚗 <b>העיר העתיקה ← קאנוני</b>: 10–15 דק' <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Spianada%20Square%20Corfu&amp;destination=Kanoni%20Corfu&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
@@ -428,7 +443,7 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <div class="day-card" id="day8">
+  <div class="day-card day-panel" id="day8">
     <div class="day-head">
       <div class="dayline"><span class="daynum">יום 8</span><span class="dayname">יום רביעי · 18.8.2027</span></div>
       <h2>טיסה הביתה</h2>
@@ -448,8 +463,8 @@
     <div class="hop">🚗 <b>Apollo Corfu ← שדה התעופה</b>: 28–35 דק' <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Apollo%20Corfu%20Messonghi&amp;destination=Corfu%20Airport&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
     <div class="activity">
       <span class="time">09:55</span>
-      <div class="name">החזרת הרכב בשדה</div>
-      <div class="note">לפי ההסכם עם מריה. לבקש ממנה בכתב חצי שעה של חסד, כדי שלא יחשבו יום שביעי. לצלם את הרכב בהחזרה.</div>
+      <div class="name">החזרת 3 הרכבים בשדה</div>
+      <div class="note">לפי ההסכם עם חברת ההשכרה. לבקש ממנה בכתב חצי שעה של חסד, כדי שלא יחשבו יום שביעי. לצלם את הרכב בהחזרה.</div>
     </div>
     <div class="activity">
       <span class="time">12:25</span>
@@ -458,31 +473,34 @@
     </div>
   </div>
   <div class="day-sep"></div>
-  <section class="notes" id="notes">
+  <section class="notes day-panel" id="notes">
     <h3>📋 הערות חשובות</h3>
     <h4>✈️ טיסות (עוד לא הוזמנו)</h4>
     <ul>
       <li><b>המלצה: TUS ישיר הלוך ושוב.</b> U8234 ב-11.8, 08:50←11:25 ו-U8235 ב-18.8, 12:25←14:50.</li>
       <li>באתר TUS נמצאה חבילה ב-7,200 ₪ לארבעה: שני טרולים, שתי מזוודות, בחירת מושבים וביטול עד 7 ימים לפני עם החזר של 90%.</li>
-      <li>ב-Kiwi (נבדק 14.12.2026, יערה בת 12 נספרת כמבוגרת): בלי כבודה 6,137 ₪, עם 2 מזוודות 7,106 ₪, עם 2 מזוודות ו-2 טרולים 7,572 ₪. ב-Kiwi כל כיוון הוא כרטיס נפרד.</li>
+      <li>ב-Kiwi (נבדק 14.12.2026, הבת (12) נספרת כמבוגרת): בלי כבודה 6,137 ₪, עם 2 מזוודות 7,106 ₪, עם 2 מזוודות ו-2 טרולים 7,572 ₪. ב-Kiwi כל כיוון הוא כרטיס נפרד.</li>
       <li>חלופות: ישראייר הלוך 14:25 + TUS חזור, 7,010 ₪ בלי כבודה. ישראייר הלוך ושוב 7,524 ₪ בלי כבודה.</li>
       <li>כבודה ב-TUS: פריט אישי עד 4 ק"ג חינם, טרולי 8 ק"ג 25€ אונליין, מזוודה 20 ק"ג 52€ אונליין.</li>
+      <li><b>לקבוצה (Kiwi, 22.12.2026, עם 2 מזוודות למשפחה):</b> משפחה 1 (2+2) 7,134 ₪, כל משפחה של 2+3 8,676 ₪, כלומר <b>סה"כ ≈24,486 ₪</b>. ב-Kiwi מבוגר = 12+, כך שבני ה-13 ואולי גם הבת (12) מתומחרים כמבוגרים.</li>
+      <li><b>14 מושבים באותה טיסה:</b> ב-Kiwi אפשר עד 9 נוסעים בהזמנה. להזמין את כל המשפחות באותו יום, או לבקש הזמנת קבוצה ב-TUS. המחירים עולים (בערך 2% בשבועיים).</li>
     </ul>
     <h4>🚗 רכב (עוד לא הוזמן)</h4>
     <ul>
-      <li>המלצה: <b>Corfu All Year</b> (מריה). SUV קומפקטי אוטומטי (Kia Stonic, T-Cross או Juke), ביטוח פרימיום בלי השתתפות עצמית (גחון הרכב אף פעם לא מכוסה), בלי פיקדון, תשלום בהגעה, ביטול חינם עד 24 שעות. בוסטר 3€ ליום, חינם אחרי 3 ימים. מחיר יומי משוער 65–90€ <span class="est-tag">הערכה - לא מאומת</span>.</li>
+      <li>המלצה: <b>Corfu All Year</b>, 3 רכבים, אחד לכל משפחה. למשפחה 1: SUV קומפקטי אוטומטי (Kia Stonic, T-Cross או Juke). <b>למשפחות של 5: סטיישן, SUV או 7 מקומות</b> (שלושה ילדים, בוסטרים ומזוודות). לבקש הצעה קבוצתית בכתב. ביטוח פרימיום בלי השתתפות עצמית (גחון הרכב אף פעם לא מכוסה), בלי פיקדון, תשלום בהגעה, ביטול חינם עד 24 שעות. בוסטר 3€ ליום, חינם אחרי 3 ימים. מחיר יומי משוער 65–90€ <span class="est-tag">הערכה - לא מאומת</span>.</li>
       <li><b>אפשרות א':</b> העברה חינם מהשדה, רכב מ-12.8 08:30 במלון עד 18.8 10:00 בשדה (6 ימים). <b>אפשרות ב':</b> רכב מהשדה לשדה, 11–18.8.</li>
-      <li>לבקש ממריה בכתב: מסירה במסונגי בלי תוספת (באתר שלה יש סתירה).</li>
+      <li>לבקש מהחברה בכתב: מסירה במסונגי בלי תוספת (באתר שלה יש סתירה).</li>
       <li>רישיון נהיגה ישראלי בפורמט כרטיס מתקבל (לפי Hertz יוון). רישיון בינלאומי לא חובה.</li>
-      <li>בוסטר: חובה עד גיל 12 וגובה 135 ס"מ. שני הילדים יושבים מאחור.</li>
+      <li>בוסטר: חובה עד גיל 12 וגובה 135 ס"מ – <b>לכל ילד מתחת ל-135 ס"מ, כולל שני ילדי ה-6</b>. קנס 350€ (grandpl.com). ילדים מתחת ל-12 יושבים מאחור.</li>
       <li>דלק בערך 1.88€ לליטר <span class="est-tag">הערכה - לא מאומת</span>.</li>
     </ul>
     <h4>🏨 Apollo Corfu</h4>
     <ul>
-      <li>Deluxe Junior Suite עם בריכה פרטית, הכל כלול, 11–18.8. ביטול חינם עד 1.8.2027 ב-18:00. מספר ההזמנה במייל.</li>
+      <li>כל 3 המשפחות, הכל כלול, 11–18.8. משפחה 1: Deluxe Junior Suite Private Pool. משפחות 2 ו-3: Grand Family Suite Private Pool (הזמנות נפרדות). ביטול חינם עד 1.8.2027 ב-18:00. מספרי ההזמנה במייל. טלפון המלון <a href="tel:+302661075035" dir="ltr">+30 26610 75035</a>.</li>
       <li>צ'ק-אין 15:00, צ'ק-אאוט 11:00. הכל כלול עד 24:00.</li>
       <li>מסעדות: Soleni מזנון (בוקר 07:00–10:30, צהריים 13:00–15:00, ערב 18:30–21:30), Coryfo, Asador, La Cantina. Dine Around 19:00–22:00, צריך להזמין לפחות יום מראש.</li>
-      <li>העברה חינם מהשדה רק בהזמנה ישירה של 4 לילות ומעלה: <b>לקבל אישור לפני שמזמינים רכב</b>, כי זה קובע אם הולכים על אפשרות א' או ב'.</li>
+      <li>העברה חינם מהשדה רק בהזמנה ישירה של 4 לילות ומעלה: <b>לקבל אישור לפני שמזמינים רכב</b>, כי זה קובע אם הולכים על אפשרות א' או ב'. לבקש במייל כלי רכב ל-14 נוסעים עם מזוודות.</li>
+      <li>מסעדות: <b>לקבוצה של 14 – להזמין שולחן מראש בכל מקום</b>, גם במסעדות המלון.</li>
       <li>מס אקלים 15€ ללילה נגבה ביציאה: לבדוק אם כלול.</li>
       <li>חוף חלוקים עם ירידה תלולה: נעלי ים.</li>
     </ul>
@@ -492,8 +510,8 @@
     </ul>
     <h4>🆘 חירום ובריאות</h4>
     <ul>
-      <li>חירום: 112. Moraitika Medical Care פתוח 24/7, ‎+30 2661076066. בית החולים הכללי של קורפו בקונטוקאלי.</li>
-      <li>מוניות: Radiotaxi ‎26610 33811.</li>
+      <li>חירום: <a href="tel:112" dir="ltr">112</a>. Moraitika Medical Care פתוח 24/7, <a href="tel:+302661076066" dir="ltr">+30 26610 76066</a>. בית החולים הכללי של קורפו בקונטוקאלי.</li>
+      <li>מוניות: Radiotaxi <a href="tel:+302661033811" dir="ltr">+30 26610 33811</a>.</li>
     </ul>
     <h4>💡 שונות</h4>
     <ul>
@@ -501,13 +519,13 @@
       <li>טיפ במסעדות: 10–15%.</li>
       <li>אוגוסט חם: 31° ביום, UV 8. כובעים, מים וקרם הגנה בכל יציאה.</li>
       <li>הרבה מנות קורפיוטיות חריפות (בורדטו): לבקש "בלי חריף".</li>
-      <li>השעות והמחירים באתר הם של עונת 2026, ונבדקו ב-14.12.2026. לבדוק שוב לפני הקנייה.</li>
+      <li>השעות והמחירים באתר הם של עונת 2026, ונבדקו ב-14.12.2026. נתוני הקבוצה, מחירי הטיסות ל-14 והמחירים לקבוצה נבדקו ב-22.12.2026. לבדוק שוב לפני הקנייה.</li>
     </ul>
     <h4>🔗 מקורות עיקריים</h4>
     <ul>
       <li><a href="https://aqualandcorfu.com/tickets-passes/" target="_blank" rel="noopener">Aqualand: כרטיסים</a> · <a href="https://www.hh.gr/en/?p=8717" target="_blank" rel="noopener">אנגלוקסטרו</a> · <a href="https://www.hh.gr/en/destinations/corfu-old-fortress/" target="_blank" rel="noopener">המבצר הישן</a> · <a href="https://www.hh.gr/en/destinations/corfu-asian-art-museum/" target="_blank" rel="noopener">מוזיאון האמנות האסייתית</a> · <a href="https://www.hh.gr/en/destinations/corfu-museum/" target="_blank" rel="noopener">המוזיאון הארכאולוגי</a></li>
       <li><a href="https://www.culture.gov.gr/en/service/SitePages/view.aspx?iID=2695" target="_blank" rel="noopener">כניסה חינם לילדים מחוץ לאיחוד</a> · <a href="https://www.clickandboat.com/us/boat-rental/palaiokastritsa/boat-without-license/marinco-marinco-4-50-86857q1" target="_blank" rel="noopener">Click&amp;Boat: Marinco</a> · <a href="https://www.clickandboat.com/us/boat-rental/palaiokastritsa/boat-without-license/next-4-80-kkgw2pe" target="_blank" rel="noopener">Click&amp;Boat: Next</a> · <a href="https://visit.corfu.gr/?p=3822" target="_blank" rel="noopener">חניות בעיר</a> · <a href="https://www.cestee.com/destination/greece/corfu/issos-beach" target="_blank" rel="noopener">חוף איסוס</a></li>
-      <li>מחירי השייט לפקסוס, הרכב, מס האקלים, כבודת TUS וחבילת ה-7,200 ₪ נלקחו מאתרי החברות ומהמיילים, ונבדקו ב-14.12.2026. לבדוק שוב לפני ההזמנה.</li>
+      <li>מחירי השייט לפקסוס, הרכב, מס האקלים, כבודת TUS וחבילת ה-7,200 ₪ נלקחו מאתרי החברות ומהמיילים, ונבדקו ב-14.12.2026. מחירי הטיסות לקבוצה (Kiwi) ומחירי Paleo Sea Travel / Captain Nemo נבדקו ב-22.12.2026. לבדוק שוב לפני ההזמנה.</li>
     </ul>
     <h4>🔁 לפני העריכה הבאה</h4>
     <ul>
@@ -517,6 +535,7 @@
 </div>
 
 <div class="tab" id="food">
+  <div class="warn-box">👥 <b>14 איש:</b> בכל מסעדה, גם במלון, <b>להזמין שולחן ל-14 מראש</b>. To Tsipouradiko לא מקבלת הזמנות – לא מתאימה לקבוצה.</div>
   <div class="sec-title">🏨 במלון (הכל כלול)</div>
   <div class="card">
     <h3>🍽️ Soleni</h3>
@@ -623,7 +642,7 @@
     <h3>🍽️ Pizzeria Alex</h3>
     <div class="addr">📍 Argirades (ליד איסוס)</div>
     <div class="fromhotel">⏱️ מהמלון: 20–25 דק' <span class="est-tag">הערכה - לא מאומת</span></div>
-    <div class="desc">פיצה, בטוח ליערה.</div>
+    <div class="desc">פיצה, בטוח לבררנים.</div>
     <a class="grating" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria%20Alex%20Argirades%20Corfu" target="_blank" rel="noopener">⭐ 4.5 (401) בגוגל</a> <a class="nav-btn waze" href="https://waze.com/ul?q=Pizzeria%20Alex%20Argirades%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzeria%20Alex%20Argirades%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
   </div>
   <div class="card">
@@ -662,14 +681,14 @@
     <h3>🌊 Aqualand Corfu (יום 2)</h3>
     <div class="addr">📍 Agios Ioannis</div>
     <div class="fromhotel">⏱️ מהמלון: 30–35 דק'</div>
-    <div class="desc">10:00–18:00, מגלשות 10:30–17:30. אונליין: מבוגר (12–65) 39€, ילד (4–11.5) 30€. Free Fall: 12+ ו-140 ס"מ. Catapult ו-Tornado: 8+ ו-130 ס"מ.</div>
+    <div class="desc">10:00–18:00, מגלשות 10:30–17:30, מכירת כרטיסים עד 16:30. אונליין: מבוגר (12–65) 39€, ילד (4–11.5) 30€ (aqualandcorfu.com, 2026). <b>לקבוצה:</b> 9 מבוגרים (כולל הילדים בגילאי 12–13) + 5 ילדים ≈ <b>501€</b> אונליין. Free Fall: 12+ ו-140 ס"מ. Catapult ו-Tornado: 8+ ו-130 ס"מ. <b>ילדי ה-6:</b> רק אזורי הילדים (Fantasy Island, Young Rebels, Pirate Area).</div>
     <a class="nav-btn waze" href="https://waze.com/ul?ll=39.6167,19.8375&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Aqualand%20Corfu" target="_blank" rel="noopener">📍 מפה</a> <a class="nav-btn" href="https://aqualandcorfu.com/tickets-passes/" target="_blank" rel="noopener">🎟️ כרטיסים</a>
   </div>
   <div class="card">
     <h3>⛵ שייט לפקסוס ואנטיפקסוס (יום 4)</h3>
     <div class="addr">📍 נמל לפקימי</div>
     <div class="fromhotel">⏱️ מהמלון: 25–30 דק'</div>
-    <div class="desc">Captain Theo: שלישי ושבת 09:00, מ-40€/20€. Corfu Cruises: כל יום 09:45, מ-55€/25€, החזר במזג אוויר רע. Ionian Cruises דרך TUI: איסוף ממסונגי. סירה פרטית מ-$1,011 בערך, בלי החזר <span class="est-tag">הערכה - לא מאומת</span>.</div>
+    <div class="desc">Captain Theo: שלישי ושבת 09:00, מ-40€/20€. Corfu Cruises: כל יום 09:45, מ-55€/25€, החזר במזג אוויר רע. Ionian Cruises דרך TUI: איסוף ממסונגי. סירה פרטית מ-$1,011 בערך, בלי החזר <span class="est-tag">הערכה - לא מאומת</span>. <b>עם ילדי ה-6 – רק ספינה גדולה ומשותפת</b>; סירה מהירה לא מתאימה להם.</div>
     <a class="nav-btn waze" href="https://waze.com/ul?q=Lefkimmi%20Port&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Lefkimmi%20Port%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
   </div>
   <div class="card">
@@ -683,21 +702,21 @@
     <h3>🚤 סירה בלי רישיון, פלאיוקסטריצה (יום 6)</h3>
     <div class="addr">📍 פלאיוקסטריצה</div>
     <div class="fromhotel">⏱️ מהמלון: 55–65 דק'</div>
-    <div class="desc">Michalas Boat Rentals או Click&Boat. חצי יום $156–$205, דלק לא כלול, נהג 18+.</div>
+    <div class="desc">Michalas Boat Rentals או Click&Boat. חצי יום $156–$205, דלק לא כלול, נהג 18+. ל-14 – בערך 3 סירות. <b>לא לילדי ה-6</b>: הם עם מבוגר בסיור המודרך של Paleo Sea Travel (שעה, ~£34.60) או ב-Captain Nemo (~$18).</div>
     <a class="nav-btn waze" href="https://waze.com/ul?q=Paleokastritsa%20Beach%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Paleokastritsa%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
   </div>
   <div class="card">
     <h3>🏰 אנגלוקסטרו (יום 6)</h3>
     <div class="addr">📍 מעל פלאיוקסטריצה</div>
     <div class="fromhotel">⏱️ מהמלון: 60–70 דק' <span class="est-tag">הערכה - לא מאומת</span></div>
-    <div class="desc">10:00–18:00, כניסה אחרונה 17:40, סגור בשלישי. 10€, ילדים מחוץ לאיחוד חינם.</div>
+    <div class="desc">10:00–18:00, כניסה אחרונה 17:40, סגור בשלישי. 10€, ילדים מחוץ לאיחוד חינם עם דרכון → 60€ לקבוצה. בגל חום ייתכנה סגירה 12:00–17:00/17:30 – לבדוק ב-hh.gr.</div>
     <a class="nav-btn waze" href="https://waze.com/ul?q=Angelokastro%20Corfu&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Angelokastro%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
   </div>
   <div class="card">
     <h3>🏰 המבצר הישן ופונטיקוניסי (יום 7)</h3>
     <div class="addr">📍 העיר העתיקה וקאנוני</div>
     <div class="fromhotel">⏱️ מהמלון: 30–40 דק'</div>
-    <div class="desc">המבצר: 08:00–20:00, 10€, ילדים מחוץ לאיחוד חינם. קאנוני: חניה חינם ותצפית על פונטיקוניסי.</div>
+    <div class="desc">המבצר: 08:00–20:00, 10€, ילדים מחוץ לאיחוד חינם → 60€ לקבוצה. קאנוני: חניה חינם ותצפית על פונטיקוניסי.</div>
     <a class="nav-btn waze" href="https://waze.com/ul?ll=39.5864,19.9178&amp;navigate=yes" target="_blank" rel="noopener">🚗 וויז</a> <a class="nav-btn gm" href="https://www.google.com/maps/search/?api=1&amp;query=Kanoni%20Corfu" target="_blank" rel="noopener">📍 מפה</a>
   </div>
   <div class="sec-title">➕ אם יש זמן וכוח</div>
@@ -828,7 +847,7 @@
       </div>
     </div>
   </div>
-  <div class="warn-box">☔ <b>העיקרון:</b> באוגוסט גשם הוא נדיר. הבעיה הסבירה יותר היא <b>רוח חזקה</b>.<br>• <b>שייט לפקסוס (יום 4):</b> ברוח חזקה מחליפים עם יום 5. ב-Corfu Cruises מחזירים כסף במזג אוויר רע.<br>• <b>הסירה בפלאיוקסטריצה (יום 6):</b> ברוח מחליפים במנזר, בחוף מוגן ובאקווריום. ביטול חינם עד 24 שעות לפני.<br>• <b>Aqualand (יום 2):</b> בגשם מחליפים עם יום 3.<br>• <b>ימי מלון:</b> בגשם, יום הגיבוי שלמטה.<br>• <b>ראשון 15.8 (חג):</b> יום הגיבוי בעיר לא מתאים, כי הרבה סגור. נשארים במלון: מועדון הילדים, ספא ומסעדות. אם רוצים לזוז, אכיליאון קרוב (כ-20 דק') '+EST+'.</div>
+  <div class="warn-box">☔ <b>העיקרון:</b> באוגוסט גשם הוא נדיר. הבעיה הסבירה יותר היא <b>רוח חזקה</b>.<br>• <b>שייט לפקסוס (יום 4):</b> ברוח חזקה <b>מבטלים</b> (ביטול חינם עד 24 שעות; ב-Corfu Cruises מחזירים כסף במזג אוויר רע) ונשארים במלון. הזזה ל-15.8 או ל-17.8 יוצרת שני ימי יציאה צמודים, ולכן היא חריגה שהמשפחות מחליטות עליה.<br>• <b>הסירה בפלאיוקסטריצה (יום 6):</b> ברוח מחליפים במנזר, בחוף מוגן ובאקווריום. ביטול חינם עד 24 שעות לפני.<br>• <b>Aqualand (יום 2):</b> בסערה עושים את יום הגיבוי בעיר (למטה) או את גני האכיליאון. שינוי התאריך אונליין עד 12 שעות לפני. Aqualand עובר ל-13.8 רק אם המשפחות מקבלות שני ימי יציאה צמודים (13 ו-14). אחרת – 17.8 בשעות היום.<br>• <b>ימי מלון:</b> בגשם, יום הגיבוי שלמטה.<br>• <b>ראשון 15.8 (חג):</b> יום הגיבוי בעיר לא מתאים, כי הרבה סגור. נשארים במלון: מועדון הילדים, ספא ומסעדות. אם רוצים לזוז, אכיליאון קרוב (כ-20 דק') <span class="est-tag">הערכה - לא מאומת</span>.</div>
   <div class="day-card" id="rainday">
     <div class="day-head"><div class="dayline"><span class="daynum">יום גיבוי</span><span class="dayname">יום גשם בעיר העתיקה</span></div><h2>מוזיאונים, בית כנסת וחדר בריחה</h2><div class="daysub">לא בראשון (חנויות ומסעדות סגורות). בשלישי המוזיאון הארכאולוגי סגור.</div></div>
     <div class="hop">🚗 <b>Apollo Corfu ← העיר העתיקה</b>: 30–40 דק' <span class="est-tag">הערכה - לא מאומת</span> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Apollo%20Corfu%20Messonghi&amp;destination=Spianada%20Square%20Corfu&amp;travelmode=driving" target="_blank" rel="noopener">מסלול בגוגל מפות</a></div>
@@ -888,14 +907,25 @@
       btn.classList.add('active');
       document.getElementById(btn.dataset.tab).classList.add('active');
       window.scrollTo(0,0);
+      if (btn.dataset.tab === 'trip') markDay();
     });
   });
-  document.querySelectorAll('.daypills button').forEach(function(b){
-    b.addEventListener('click', function(){
-      var el = document.getElementById(b.dataset.day);
-      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-    });
-  });
+  const dayLinks = [...document.querySelectorAll('#dayTabs .tab-btn')];
+  const dayPanels = dayLinks.map(a => document.querySelector(a.getAttribute('href')));
+  let currentDay = -1;
+  function markDay() {
+    if (!dayPanels[0].offsetParent) return; // לשונית הטיול מוסתרת
+    let n = 0;
+    dayPanels.forEach((d, k) => { if (d.getBoundingClientRect().top <= 128) n = k; });
+    if (n === currentDay) return;
+    currentDay = n;
+    dayLinks.forEach((a, k) => a.classList.toggle('active', k === n));
+    const bar = document.getElementById('dayTabs');
+    const b = bar.getBoundingClientRect(), t = dayLinks[n].getBoundingClientRect();
+    bar.scrollLeft += (t.left + t.width / 2) - (b.left + b.width / 2);
+  }
+  window.addEventListener('scroll', markDay, { passive: true });
+  markDay();
 </script>
 
 </body>
